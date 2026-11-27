@@ -66,7 +66,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import soundfile as sf
 import yaml
-from pesq import pesq
+try:
+    from pesq import pesq
+except ImportError:
+    pesq = None
 from pystoi import stoi
 
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -146,11 +149,15 @@ def compute_metrics(clean, noisy, enhanced, sample_rate, elapsed_seconds, num_fr
         stoi_value = None
         print(f"  STOI failed: {exc}")
 
-    try:
-        pesq_value = float(pesq(sample_rate, clean, enhanced, "wb"))
-    except Exception as exc:
-        pesq_value = None
-        print(f"  PESQ failed: {exc}")
+    if pesq is not None:
+    	try:
+        	pesq_value = float(pesq(sample_rate, clean, enhanced, "wb"))
+    	except Exception as exc:
+        	pesq_value = None
+        	print(f"  PESQ failed: {exc}")
+    else:
+    	pesq_value = None
+    	print("  PESQ unavailable: package not installed.")
 
     latency_ms = (elapsed_seconds / num_frames) * 1000.0 if num_frames > 0 else None
 
