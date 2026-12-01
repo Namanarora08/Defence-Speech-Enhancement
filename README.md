@@ -2,7 +2,7 @@
 
 Real-time speech enhancement for a dual-mic (primary + reference) defence headset, deployed on Raspberry Pi via ONNX — built for DRDO Problem Statement 26052.
 
-![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10+-blue) ![Platform](https://img.shields.io/badge/deploy-Raspberry%20Pi%20(aarch64)-red)
+![Python](https://img.shields.io/badge/python-3.10+-blue) ![Platform](https://img.shields.io/badge/deploy-Raspberry%20Pi%20(aarch64)-red)
 
 ---
 
