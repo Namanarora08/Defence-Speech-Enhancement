@@ -176,7 +176,3 @@ Honest flags for the next iteration:
 - [VoiceBank-DEMAND](https://datashare.ed.ac.uk/handle/10283/2791) — clean speech corpus
 - [L3DAS22](https://www.kaggle.com/l3dasteam/l3das22) Task 1 — real dual-microphone-array recordings
 - [Silero VAD](https://github.com/snakers4/silero-vad) — voice activity detection
-
-## License
-
-MIT — see [LICENSE](LICENSE).
